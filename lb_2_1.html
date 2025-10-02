@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>1_array_proc</title>
+</head>
+
+<body>
+    <script>
+        let inp = prompt("Введите элементы массива через запятую");
+        let arr = inp.split(',').map(Number);
+        let index = -1;
+        let is_descend = true;
+
+        for (let i = 0; i < arr.length - 1; i++) {
+            if (arr[i] < arr[i + 1]) {
+                is_descend = false;
+                index = i + 1;
+                break;
+            }
+        }
+
+        if (is_descend) {
+            let rev = arr.reverse();
+            alert(`Массив упорядочен по убыванию, массив в обратном порядке: ` + rev.join(', '));
+        }
+        else {
+            alert(`Массив не упорядочен по убыванию, номер первого элемента, нарушающего упорядоченность: ` + index);
+        }
+    </script>
+</body>
+
+</html>

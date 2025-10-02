@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+
+<body>
+    <script>
+        let matr = [];
+
+        for (let i = 0; i < 8; i++) {
+            let row_inp = prompt(`Введите строку ${i + 1} (8 чисел через пробел)`);
+            let row = row_inp.split(' ').map(Number);
+            matr.push(row);
+        }
+
+        let maxSum = -1;
+        let maxColIndex = -1;
+
+        for (let j = 0; j < 8; j++) {
+            let sumModules = 0;
+
+            for (let i = 0; i < 8; i++) {
+                sumModules += Math.abs(matr[i][j]);
+            }
+
+            if (sumModules > maxSum) {
+                maxSum = sumModules;
+                maxColIndex = j;
+            }
+        }
+
+        let minElement = matr[0][maxColIndex];
+        for (let i = 1; i < 8; i++) {
+            if (matr[i][maxColIndex] < minElement) {
+                minElement = matr[i][maxColIndex];
+            }
+        }
+
+        alert(`Столбец с наибольшей суммой модулей: ${maxColIndex + 1}\nНаименьший элемент в этом столбце: ${minElement}`);
+    </script>
+</body>
+
+</html>
